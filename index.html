@@ -136,7 +136,8 @@
       <div class="info-conteiner">
         <h1 class="profession">Ihor Neizvestnyi</h1>
         <h2 class="name">Software Engineer · Backend (Node.js, NestJS, TypeScript)</h2>
-        <p class="location">Bulgaria · Authorized to work in Bulgaria (EU temporary protection) · Open to relocation</p>
+        <!-- Header text is set by "country" in config.js; without config.js it stays hidden -->
+        <p class="location" id="cv-location" hidden></p>
 
         <h3 class="about-me-title summary-title">Summary</h3>
         <p class="description">
@@ -336,6 +337,20 @@
               using domain rules agreed with the business.</span>
           </li>
 
+          <li class="projects-item">
+            <a target="_blank" class="projects-link" href="https://github.com/joshkrab/room-booking-server">Room Booking
+              Server</a>
+            <span
+              class="dots">....................................................................................................</span>
+            <span>
+              <b>[</b>
+              <span class="tech-name">NestJS, TypeScript, PostgreSQL, TypeORM, JWT</span>
+              <b>]</b>
+            </span>
+            <span class="project-desc">Team project (3 developers, ~70% of commits): REST API for meeting room bookings
+              with one-time and recurring bookings, invitations, role-based access and email password reset.</span>
+          </li>
+
 
           <li class="projects-item">
             <a target="_blank" class="projects-link" href="https://joshkrab.github.io/ws-client/">Real-time Chat</a>
@@ -364,7 +379,7 @@
               Pages.</span>
           </li>
 
-          <li class="projects-item">
+          <li class="projects-item screen-only">
             <a target="_blank" class="projects-link" href="https://joshkrab.github.io/blog-platform/">Blog Platform</a>
             <span
               class="dots">....................................................................................................</span>
@@ -497,6 +512,51 @@
 
     </div>
   </div>
+
+  <!-- Local settings: config.js is git-ignored, see config.example.js -->
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      // Header variants, chosen by "country" in config.js
+      // 'none' removes the header line
+      var HEADERS = {
+        bulgaria: 'Bulgaria · Authorized to work in Bulgaria (EU temporary protection) · Open to relocation',
+        sofia: 'Varna, Bulgaria (open to relocating to Sofia) · Authorized to work in Bulgaria',
+        oslo: 'Relocating to Oslo, Norway (family based in Oslo)',
+        spain: 'Bulgaria · Open to relocation to Barcelona, Spain',
+        none: '',
+      };
+      var cfg = window.CV_CONFIG || {};
+      // No config.js (e.g. GitHub Pages) means 'none'
+      var country = cfg.country || 'none';
+      var header = document.getElementById('cv-location');
+
+      if (HEADERS[country]) {
+        header.textContent = HEADERS[country];
+        header.hidden = false;
+      } else {
+        header.remove();
+      }
+
+      // Phone for the chosen country, shown as the first contact
+      var phone = (cfg.phones || {})[country];
+      if (phone) {
+        var row = document.createElement('div');
+        var label = document.createElement('span');
+        label.className = 'contacts-letters';
+        label.textContent = 'P:';
+        var link = document.createElement('a');
+        link.className = 'contacts-link';
+        link.href = 'tel:' + phone.replace(/\s/g, '');
+        link.textContent = phone;
+        row.appendChild(label);
+        row.appendChild(document.createTextNode(' '));
+        row.appendChild(link);
+        var contacts = document.querySelector('.contacts');
+        contacts.insertBefore(row, contacts.querySelector('div'));
+      }
+    })();
+  </script>
 </body>
 
 </html>
