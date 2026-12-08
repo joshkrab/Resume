@@ -100,8 +100,13 @@
             <span class="tech-skills-words">Grafana / NestJS Logger / OpenAPI</span>
           </li>
 
-          <li class="tech-skills-item">
+          <li class="tech-skills-item" data-profile="backend">
             <span class="tech-skills-words">Vue.js / Nuxt / Vuex / React / Redux / HTML / CSS / SCSS</span>
+          </li>
+
+          <li class="tech-skills-item" data-profile="fullstack" data-fs-order="1">
+            <span class="tech-skills-words">React / Next.js / Redux / Tailwind CSS / Vue.js / Nuxt / Vuex / HTML / CSS /
+              SCSS</span>
           </li>
 
           <li class="tech-skills-item">
@@ -135,12 +140,22 @@
       <!-- Main info -->
       <div class="info-conteiner">
         <h1 class="profession">Ihor Neizvestnyi</h1>
-        <h2 class="name">Software Engineer · Backend (Node.js, NestJS, TypeScript)</h2>
+        <!-- Elements with data-profile are kept only for the "profile" set in config.js -->
+        <h2 class="name" data-profile="backend">Software Engineer · Backend (Node.js, NestJS, TypeScript)</h2>
+        <h2 class="name" data-profile="fullstack">Full-stack Engineer · TypeScript (React, Vue.js, Node.js, PostgreSQL)
+        </h2>
         <!-- Header text is set by "country" in config.js; without config.js it stays hidden -->
         <p class="location" id="cv-location" hidden></p>
 
         <h3 class="about-me-title summary-title">Summary</h3>
-        <p class="description">
+        <p class="description" data-profile="fullstack">
+          Full-stack engineer with 5+ years of JavaScript/TypeScript across the stack: <b>React</b> and Vue.js
+          frontends, Node.js/NestJS APIs and <b>PostgreSQL</b> databases. Built microservices, integrations with 6
+          messaging platforms and BullMQ/Redis queues, and owned the email channel, for a high-volume customer
+          communication platform used by 20+ companies, including major banks and Nova Post. Also built Claude Code
+          plugins that automated the development workflow for 12 engineers.
+        </p>
+        <p class="description" data-profile="backend">
           Software engineer with 5+ years of JavaScript/TypeScript development, backend-focused (Node.js, NestJS).
           Built microservices, integrations with 6 messaging platforms, BullMQ/Redis queues and PostgreSQL storage for a
           high-volume customer communication platform used by 20+ companies, including major banks and Nova Post, plus
@@ -151,7 +166,20 @@
       <!-- Skills: shown only in print/PDF. Keep in sync with sidebar Tech Skills -->
       <div class="print-skills">
         <h3 class="about-me-title">Skills</h3>
-        <ul>
+        <ul data-profile="fullstack">
+          <li><b>Frontend:</b> React, Next.js, Redux, Tailwind CSS, Vue.js, Nuxt, Vuex, HTML, CSS/SCSS</li>
+          <li><b>Backend:</b> TypeScript, Node.js, NestJS, Express.js, API-first REST, GraphQL, OpenAPI, WebSocket,
+            Effect</li>
+          <li><b>Data:</b> PostgreSQL (table partitioning), Prisma, Redis, MySQL, MongoDB, TypeORM, Sequelize</li>
+          <li><b>Architecture:</b> microservices, event-driven design, Kafka, RabbitMQ, BullMQ, retries, idempotency
+          </li>
+          <li><b>Testing &amp; Observability:</b> Jest, unit and integration testing, Grafana, NestJS Logger</li>
+          <li><b>AI tooling:</b> Claude Code plugins (skills, subagents, MCP), workflow automation</li>
+          <li><b>DevOps &amp; CI/CD:</b> Docker, Kubernetes, Linux, Git, GitHub Actions</li>
+          <li><b>Design patterns:</b> DDD, Adapter, Strategy, Repository, Dependency Injection</li>
+          <li><b>Cloud:</b> AWS S3, Azure (Entra ID OAuth apps)</li>
+        </ul>
+        <ul data-profile="backend">
           <li><b>Backend:</b> TypeScript, Node.js, NestJS, Express.js, API-first REST, GraphQL, OpenAPI, WebSocket,
             Effect</li>
           <li><b>Architecture:</b> microservices, event-driven design, Kafka, RabbitMQ, BullMQ, retries, idempotency
@@ -178,7 +206,8 @@
           </h4>
           <span class="profession-time">Remote from Bulgaria<br>Dec 2022 – Nov 2026</span>
           <ul class="profession-duties">
-            <li class="profession-duties-item">
+            <!-- data-fs-order: for the fullstack profile these items move to the top of their list, in this order -->
+            <li class="profession-duties-item" data-fs-order="1">
               Designed the campaigns service as part of scaling a single backend into <b>NestJS</b> microservices; wrote
               <b>Helm</b> charts for <b>Kubernetes</b> deployments and cut CI compile time by <b>93%</b> with
               <b>SWC</b>.
@@ -191,9 +220,13 @@
               Built <b>BullMQ/Redis</b> queues for delivery reliability: email retries on SMTP/OAuth failures,
               deduplicated incoming mail, and batched chatbot/IVR event inserts per dialog.
             </li>
-            <li class="profession-duties-item">
+            <li class="profession-duties-item" data-profile="backend">
               Integrated <b>6 messaging platforms</b> via third-party APIs and owned the <b>email channel</b> (OAuth2,
               IMAP/SMTP, parsing).
+            </li>
+            <li class="profession-duties-item" data-profile="fullstack" data-fs-order="3">
+              Integrated <b>6 messaging platforms</b> via third-party APIs and added <b>OpenAI API</b> features to
+              chats; owned the <b>email channel</b> (OAuth2, IMAP/SMTP, parsing).
             </li>
             <li class="profession-duties-item">
               Closed <b>3 security findings</b> from a pentest (stored XSS, HTML injection, input validation), covered
@@ -215,9 +248,9 @@
               tags and Jira report.
             </li>
             <li class="profession-duties-item">
-              Performed code reviews on <b>50+ pull requests</b> and onboarded new developers in a Scrum team.
+              Performed code reviews on more than <b>100 pull requests</b> and onboarded new developers in a Scrum team.
             </li>
-            <li class="profession-duties-item">
+            <li class="profession-duties-item" data-fs-order="2">
               Built <b>20+ Vue.js</b> agent interface screens: real-time statuses, channel connections, OAuth2 sign-in.
             </li>
           </ul>
@@ -236,7 +269,7 @@
               REST APIs with <b>NestJS</b> for a meeting-room booking system with recurring bookings and email
               invitations.
             </li>
-            <li class="profession-duties-item">
+            <li class="profession-duties-item" data-fs-order="1">
               Built the <b>React.js</b> calendar UI for booking rooms and meetings and presented a live demo of the
               system.
             </li>
@@ -352,7 +385,7 @@
           </li>
 
 
-          <li class="projects-item">
+          <li class="projects-item" data-fs-order="1">
             <a target="_blank" class="projects-link" href="https://joshkrab.github.io/ws-client/">Real-time Chat</a>
             <span
               class="dots">....................................................................................................</span>
@@ -365,7 +398,7 @@
               indicators; React client on GitHub Pages, server on Render.</span>
           </li>
 
-          <li class="projects-item">
+          <li class="projects-item" data-fs-order="2">
             <a target="_blank" class="projects-link" href="https://joshkrab.github.io/trains-client/">Train Schedule</a>
             <span
               class="dots">....................................................................................................</span>
@@ -527,6 +560,28 @@
         none: '',
       };
       var cfg = window.CV_CONFIG || {};
+
+      // Profile: 'backend' (default) or 'fullstack'
+      var profile = cfg.profile === 'fullstack' ? 'fullstack' : 'backend';
+      document.querySelectorAll('[data-profile]').forEach(function (el) {
+        if (el.getAttribute('data-profile') !== profile) el.remove();
+      });
+      // fullstack: items with data-fs-order move to the top of their list, in that order
+      if (profile === 'fullstack') {
+        var lists = [];
+        document.querySelectorAll('[data-fs-order]').forEach(function (el) {
+          if (lists.indexOf(el.parentNode) === -1) lists.push(el.parentNode);
+        });
+        lists.forEach(function (list) {
+          var items = Array.prototype.filter.call(list.children, function (c) {
+            return c.hasAttribute('data-fs-order');
+          }).sort(function (a, b) {
+            return a.getAttribute('data-fs-order') - b.getAttribute('data-fs-order');
+          });
+          for (var i = items.length - 1; i >= 0; i--) list.insertBefore(items[i], list.firstChild);
+        });
+      }
+
       // No config.js (e.g. GitHub Pages) means 'none'
       var country = cfg.country || 'none';
       var header = document.getElementById('cv-location');
