@@ -595,7 +595,7 @@ body {
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt; /* whole pixels (20px): 1.45 gave 20.3px, which Chrome rounds unevenly between lines */
     color: #000000;
   }
 
@@ -690,7 +690,7 @@ body {
 
   .description {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     margin-top: 0;
   }
 
@@ -734,7 +734,7 @@ body {
 
   .print-skills li {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
   }
 
   /* ---- languages: one flowing line ---- */
@@ -750,14 +750,14 @@ body {
     display: inline;
     margin: 0;
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     color: #000000;
   }
 
   .soft-skills-item + .soft-skills-item::before {
-    content: "·";
+    content: "|";
     color: var(--muted);
-    margin: 0 6px;
+    margin: 0; /* the spaces around it come from the HTML, as with the other "|" separators */
   }
 
   .soft-skills-words {
@@ -796,7 +796,7 @@ body {
 
   .profession-title {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     margin: 0;
     break-after: avoid;
     page-break-after: avoid;
@@ -809,10 +809,16 @@ body {
   .profession-time,
   .profession-divider {
     font-size: 10pt;
-    line-height: 1.45;
+    line-height: 15pt;
     font-style: italic;
     color: var(--muted);
     margin: 0;
+  }
+
+  .profession-title .profession-divider,
+  .university .profession-divider {
+    font-size: inherit;
+    font-style: normal;
   }
 
   .profession-duties {
@@ -822,7 +828,7 @@ body {
 
   .profession-duties-item {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     color: #000000;
     margin-bottom: 2px;
     text-align: left;
@@ -857,19 +863,19 @@ body {
   }
 
   .tech-name::before {
-    content: "— ";
+    content: "| ";
   }
 
   .tech-name {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     color: #000000;
   }
 
   .project-desc {
     display: block;
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     color: #000000;
     margin: 0 0 4px;
   }
@@ -878,7 +884,7 @@ body {
   .university {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 15pt;
     color: #000000;
     margin: 10px 0 0;
     break-after: avoid;
@@ -890,7 +896,7 @@ body {
     font-size: 10.5pt;
     font-weight: 400;
     font-style: italic;
-    line-height: 1.45;
+    line-height: 15pt;
     color: var(--muted);
   }
 
@@ -911,6 +917,9 @@ body {
      get detached by some parsers when nothing wide sits below them) */
   .edu-entry {
     margin-top: 10px;
+    font-size: 10.5pt; /* the space between the program and its date is drawn in this font, not 22px bold */
+    font-weight: 400;
+    line-height: 15pt; /* and a wrapped program line keeps the 15pt pitch */
   }
 
   .ed-title + .edu-entry {
@@ -935,7 +944,14 @@ body {
   }
 
   .edu-entry > .study-profession + .profession-time::before {
-    content: " · ";
+    content: "| "; /* the space before it comes from the HTML line break */
     font-style: normal;
+  }
+
+  /* education: the country follows the program after a comma, no space before it in the HTML; the
+     no-break space keeps it on one line with the last word */
+  .edu-entry > .study-profession + .edu-country::before {
+    content: ",\00a0";
+    font-style: inherit;
   }
 }
