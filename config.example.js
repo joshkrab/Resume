@@ -10,6 +10,7 @@
 // profile: which CV version to show
 //   'backend'   - Software Engineer · Backend (default, also used when config.js is missing)
 //   'fullstack' - Full-stack Engineer: React-first skills, summary and order of items
+//   'ai'        - AI-Native Software Engineer: backend content with AI tooling first
 window.CV_CONFIG = {
   country: 'bulgaria',
   profile: 'backend',

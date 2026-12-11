@@ -101,7 +101,7 @@
             <span class="tech-skills-words">Grafana / NestJS Logger / OpenAPI</span>
           </li>
 
-          <li class="tech-skills-item" data-profile="backend">
+          <li class="tech-skills-item" data-profile="backend ai">
             <span class="tech-skills-words">Vue.js / Nuxt / Vuex / React / Redux / HTML / CSS / SCSS</span>
           </li>
 
@@ -110,8 +110,13 @@
               SCSS</span>
           </li>
 
-          <li class="tech-skills-item">
+          <li class="tech-skills-item" data-profile="backend fullstack">
             <span class="tech-skills-words">Claude Code / MCP</span>
+          </li>
+
+          <li class="tech-skills-item" data-profile="ai" data-ai-order="1">
+            <span class="tech-skills-words">Claude Code (skills, subagents, hooks, MCP) / Cursor / ChatGPT / OpenAI
+              API</span>
           </li>
 
         </ul>
@@ -141,8 +146,9 @@
       <!-- Main info -->
       <div class="info-conteiner">
         <h1 class="profession">Ihor Neizvestnyi</h1>
-        <!-- Elements with data-profile are kept only for the "profile" set in config.js -->
+        <!-- Elements with data-profile (one or more, space-separated) are kept only for the "profile" set in config.js -->
         <h2 class="name" data-profile="backend">Backend Software Engineer (Node.js, NestJS, TypeScript)</h2>
+        <h2 class="name" data-profile="ai">Software Engineer · AI-Native (Claude Code, MCP, Node.js, TypeScript)</h2>
         <h2 class="name" data-profile="fullstack">Full-stack TypeScript Engineer (React, Vue.js, Node.js, PostgreSQL)
         </h2>
         <!-- Header text is set by "country" in config.js; without config.js it stays hidden -->
@@ -163,6 +169,12 @@
           Owned its email channel. Also wrote Claude Code plugins that automated the development workflow for
           12 engineers.
         </p>
+        <p class="description" data-profile="ai">
+          AI-native software engineer with 5+ years of JavaScript/TypeScript who works with coding agents daily and
+          builds tooling for them: <b>Claude Code</b> plugins with <b>MCP</b> integrations used by 12 engineers and
+          QA. Built NestJS microservices, integrations with 6 messaging platforms and BullMQ/Redis queues for a
+          platform used by 20+ companies.
+        </p>
       </div>
 
       <!-- Skills: shown only in print/PDF. Keep in sync with sidebar Tech Skills -->
@@ -181,7 +193,9 @@
           <li><b>Design patterns:</b> DDD, Adapter, Strategy, Repository, Dependency Injection</li>
           <li><b>Cloud:</b> AWS S3, Azure (Entra ID OAuth apps)</li>
         </ul>
-        <ul data-profile="backend">
+        <ul data-profile="backend ai">
+          <li data-profile="ai"><b>AI tooling:</b> Claude Code (skills, subagents, hooks, MCP), Cursor, ChatGPT,
+            OpenAI API, workflow automation</li>
           <li><b>Backend:</b> TypeScript, Node.js, NestJS, Express.js, REST, GraphQL, OpenAPI, WebSocket,
             Effect</li>
           <li><b>Architecture:</b> microservices, event-driven design, Kafka, RabbitMQ, BullMQ, retries, idempotency
@@ -191,7 +205,8 @@
           <li><b>DevOps &amp; CI/CD:</b> Docker, Kubernetes, Linux, Git, GitHub Actions</li>
           <li><b>Cloud:</b> AWS S3, Azure (Entra ID OAuth apps)</li>
           <li><b>Testing &amp; Observability:</b> Jest, unit and integration testing, Grafana, NestJS Logger</li>
-          <li><b>AI tooling:</b> Claude Code plugins (skills, subagents, MCP), workflow automation</li>
+          <li data-profile="backend"><b>AI tooling:</b> Claude Code plugins (skills, subagents, MCP), workflow
+            automation</li>
           <li><b>Frontend:</b> Vue.js, Nuxt, Vuex, React, Redux, HTML, CSS/SCSS</li>
         </ul>
       </div>
@@ -208,7 +223,7 @@
           </h4>
           <span class="profession-time">Remote from Bulgaria<br>Dec 2022 – Nov 2026</span>
           <ul class="profession-duties">
-            <!-- data-fs-order: for the fullstack profile these items move to the top of their list, in this order -->
+            <!-- data-fs-order / data-ai-order: for the fullstack / ai profile these items move to the top of their list, in this order -->
             <li class="profession-duties-item" data-fs-order="1">
               Designed the campaigns service as part of scaling a single backend into <b>NestJS</b> microservices; wrote
               <b>Helm</b> charts for <b>Kubernetes</b> deployments and cut CI compile time by <b>93%</b> with
@@ -226,7 +241,7 @@
               Integrated <b>6 messaging platforms</b> via third-party APIs and owned the <b>email channel</b> (OAuth2,
               IMAP/SMTP, parsing).
             </li>
-            <li class="profession-duties-item" data-profile="fullstack" data-fs-order="3">
+            <li class="profession-duties-item" data-profile="fullstack ai" data-fs-order="3" data-ai-order="2">
               Integrated <b>6 messaging platforms</b> via third-party APIs and added <b>OpenAI API</b> features to
               chats; owned the <b>email channel</b> (OAuth2, IMAP/SMTP, parsing).
             </li>
@@ -244,7 +259,7 @@
             <li class="profession-duties-item">
               Resolved <b>8+</b> email-channel production issues with the support team.
             </li>
-            <li class="profession-duties-item">
+            <li class="profession-duties-item" data-ai-order="1">
               Wrote <b>Claude Code</b> plugins (skills, subagents, hooks, MCP integrations with Jira, Outline and
               Context7) adopted by <b>12 engineers and QA</b>, automating the flow from Jira ticket to branch, build
               tags and Jira report.
@@ -560,22 +575,24 @@
       };
       var cfg = window.CV_CONFIG || {};
 
-      // Profile: 'backend' (default) or 'fullstack'
-      var profile = cfg.profile === 'fullstack' ? 'fullstack' : 'backend';
+      // Profile: 'backend' (default), 'fullstack' or 'ai'
+      var ORDER_ATTRS = { fullstack: 'data-fs-order', ai: 'data-ai-order' };
+      var profile = ORDER_ATTRS[cfg.profile] ? cfg.profile : 'backend';
       document.querySelectorAll('[data-profile]').forEach(function (el) {
-        if (el.getAttribute('data-profile') !== profile) el.remove();
+        if (el.getAttribute('data-profile').split(' ').indexOf(profile) === -1) el.remove();
       });
-      // fullstack: items with data-fs-order move to the top of their list, in that order
-      if (profile === 'fullstack') {
+      // fullstack / ai: items with the profile's order attribute move to the top of their list, in that order
+      var orderAttr = ORDER_ATTRS[profile];
+      if (orderAttr) {
         var lists = [];
-        document.querySelectorAll('[data-fs-order]').forEach(function (el) {
+        document.querySelectorAll('[' + orderAttr + ']').forEach(function (el) {
           if (lists.indexOf(el.parentNode) === -1) lists.push(el.parentNode);
         });
         lists.forEach(function (list) {
           var items = Array.prototype.filter.call(list.children, function (c) {
-            return c.hasAttribute('data-fs-order');
+            return c.hasAttribute(orderAttr);
           }).sort(function (a, b) {
-            return a.getAttribute('data-fs-order') - b.getAttribute('data-fs-order');
+            return a.getAttribute(orderAttr) - b.getAttribute(orderAttr);
           });
           for (var i = items.length - 1; i >= 0; i--) list.insertBefore(items[i], list.firstChild);
         });
