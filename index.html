@@ -137,6 +137,10 @@
           <li class="soft-skills-item">
             <span class="soft-skills-words">Russian (Native)</span>
           </li>
+
+          <li class="soft-skills-item" data-country="oslo">
+            <span class="soft-skills-words">Norwegian (A1, in progress)</span>
+          </li>
         </ul>
       </div>
     </aside>
@@ -165,7 +169,8 @@
         <p class="description" data-profile="backend">
           Backend engineer with 5+ years of JavaScript/TypeScript, focused on <b>Node.js</b> and <b>NestJS</b>.
           Built microservices, integrations with 6 messaging platforms, BullMQ/Redis queues and PostgreSQL storage
-          for a customer communication platform used by 20+ companies, including major banks and Nova Post.
+          for a high-load customer communication platform used by 20+ companies, including major banks and Nova Post
+          (thousands of messages per day; one bank client alone has 130+ support operators working in it daily).
           Owned its email channel. Also wrote Claude Code plugins that automated the development workflow for
           12 engineers.
         </p>
@@ -173,7 +178,8 @@
           AI-native software engineer with 5+ years of JavaScript/TypeScript who works with coding agents daily and
           builds tooling for them: <b>Claude Code</b> plugins with <b>MCP</b> integrations used by 12 engineers and
           QA. Built NestJS microservices, integrations with 6 messaging platforms and BullMQ/Redis queues for a
-          platform used by 20+ companies.
+          high-load platform used by 20+ companies (one bank client alone has 130+ support operators working in it
+          daily).
         </p>
       </div>
 
@@ -253,8 +259,7 @@
               Wrote <b>160+</b> unit and integration test cases (<b>Jest</b>) for the email channel.
             </li>
             <li class="profession-duties-item">
-              Configured <b>Grafana</b> monitoring for the <b>20+</b> latest features and NestJS service logging in
-              Kubernetes.
+              Set up <b>Grafana</b> monitoring for <b>20+</b> new features and NestJS service logging in Kubernetes.
             </li>
             <li class="profession-duties-item">
               Resolved <b>8+</b> email-channel production issues with the support team.
@@ -601,6 +606,10 @@
       // No config.js (e.g. GitHub Pages) means 'none'
       var country = cfg.country || 'none';
       var header = document.getElementById('cv-location');
+      // Elements with data-country are kept only for that country
+      document.querySelectorAll('[data-country]').forEach(function (el) {
+        if (el.getAttribute('data-country') !== country) el.remove();
+      });
 
       if (HEADERS[country]) {
         header.textContent = HEADERS[country];
